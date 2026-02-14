@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>GV</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(0,0,0,0.25);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+
+#no {
+    background: #f44336;
+    color: white;
+    position: fixed;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="question">Как дела?</h1>
+    <button id="yes">все хорошой сэр дмитрий сэр спасибо что спросили</button>
+    <button id="no">отьебалось</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+
+// начальная позиция кнопки "Нет" рядом с "Да"
+noBtn.style.left = "200px";
+noBtn.style.top = "150px";
+
+// функция убегания "Нет" в пределах экрана
+function moveButton() {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnWidth;
+    const maxY = window.innerHeight - btnHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// убегает при наведении, но остаётся в пределах экрана
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+// ответ при нажатии "Да"
+yesBtn.addEventListener("click", () => {
+    question.textContent = "А теперь ответь на главный вопрос";
+    yesBtn.style.display = "none"; // скрываем кнопку "Да"
+});
+</script>
+
+</body>
+</html>
